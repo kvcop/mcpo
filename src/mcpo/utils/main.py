@@ -314,7 +314,9 @@ def get_tool_handler(
 
                 logger.info(f"Calling endpoint: {endpoint_name}, with args: {args}")
                 try:
-                    result = await session.call_tool(endpoint_name, arguments=args)
+                    result = await session.call_tool(
+                        endpoint_name, arguments=args, meta=meta
+                    )
 
                     if result.isError:
                         error_message = "Unknown tool execution error"
@@ -387,7 +389,7 @@ def get_tool_handler(
                 logger.info(f"Calling endpoint: {endpoint_name}, with no args")
                 try:
                     result = await session.call_tool(
-                        endpoint_name, arguments={}
+                        endpoint_name, arguments={}, meta=meta
                     )  # Empty dict
 
                     if result.isError:
